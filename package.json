@@ -1,25 +1,56 @@
 {
-  "name": "find-me",
-  "license": "SEE LICENSE IN LICENSE",
+  "name": "find-me-monorepo",
   "private": true,
+  "description": "",
+  "homepage": "https://github.com/rayhanadev/flink#readme",
+  "bugs": "https://github.com/rayhanadev/flink/issues",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Rayhan Noufal Arayilakath",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rayhanadev/find-me.git"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "type": "module",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "lint": "oxlint --type-aware",
+    "format": "oxfmt",
+    "typecheck": "turbo run typecheck",
+    "test": "vitest run",
+    "test:projects": "",
+    "test:projects:watch": "vitest --watch",
+    "test:watch": "turbo run test:watch",
+    "coverage": "turbo run coverage",
+    "coverage:collect": "bun scripts/collect-coverage.ts",
+    "coverage:merge": "nyc merge coverage/raw coverage/merged",
+    "coverage:report": "turbo run coverage && bun run coverage:collect && bun run coverage:merge && nyc report --temp-dir coverage/merged --reporter text --reporter lcov --report-dir coverage/report",
+    "changeset": "changeset",
+    "publish-packages": "turbo run typecheck lint test build && changeset version && changeset publish",
+    "knip": "knip"
   },
   "devDependencies": {
+    "@factory/eslint-plugin": "^0.1.0",
+    "@typescript/native-preview": "^7.0.0-dev.20260321.1",
+    "@vitest/coverage-istanbul": "^4.1.0",
+    "knip": "^6.0.1",
+    "nyc": "^18.0.0",
+    "oxfmt": "^0.41.0",
+    "oxlint": "^1.56.0",
+    "oxlint-tsgolint": "^0.17.1",
     "prettier": "^3.7.4",
     "turbo": "^2.8.20",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "vitest": "^4.1.0"
   },
   "engines": {
     "node": ">=18"
   },
   "packageManager": "bun@1.3.11",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
+  "trustedDependencies": [
+    "unrs-resolver"
   ]
 }

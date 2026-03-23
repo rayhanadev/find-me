@@ -1,0 +1,74 @@
+---
+title: Overview
+description: "REST API for accessing your FindMe location data."
+---
+
+The FindMe API is a REST API served from the same domain as the web dashboard.
+All endpoints return JSON and require [bearer authentication](/authentication).
+
+## Base URL
+
+```
+https://findme.app/api
+```
+
+## Endpoints
+
+### Locations
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/locations` | List location points with filters |
+| `GET` | `/locations/latest` | Get the most recent location |
+| `POST` | `/locations` | Upload a batch of location points |
+
+### Devices
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/devices` | List paired devices |
+| `DELETE` | `/devices/:id` | Remove a device |
+
+### Query
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/query` | Execute a query DSL expression |
+
+### API Keys
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `GET` | `/keys` | List your API keys |
+| `POST` | `/keys` | Create a new API key |
+| `DELETE` | `/keys/:id` | Revoke an API key |
+
+## Common Patterns
+
+### Pagination
+
+List endpoints support `limit` (max 1000) and return a `has_more` boolean
+indicating whether additional results exist.
+
+### Timestamps
+
+All timestamps are ISO 8601 strings (e.g., `2025-01-15T14:30:00.000Z`).
+Filter parameters like `since` and `until` accept ISO 8601 values.
+
+### Error Format
+
+Errors return a JSON object with an `error` field:
+
+```json
+{
+  "error": "Validation failed",
+  "details": "device_id and non-empty batch are required"
+}
+```
+
+| Status | Meaning |
+| --- | --- |
+| `400` | Invalid request body or parameters |
+| `401` | Missing or invalid authentication |
+| `403` | Authenticated but not authorized for this resource |
+| `404` | Resource not found |

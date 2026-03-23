@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 24" fill="none">
+  <circle cx="12" cy="12" r="5" fill="#3BB88A"/>
+  <circle cx="12" cy="12" r="8" stroke="#3BB88A" stroke-width="1.5" fill="none" opacity="0.3"/>
+  <text x="26" y="17" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#f5f5f5">FindMe</text>
+</svg>

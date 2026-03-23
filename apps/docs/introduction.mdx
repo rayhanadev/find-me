@@ -1,0 +1,66 @@
+---
+title: Introduction
+description: "Continuous GPS tracking with a web dashboard and iOS companion app."
+---
+
+FindMe is a real-time location tracking platform. Pair your iPhone, and FindMe
+continuously records GPS data in the background — viewable on a live web dashboard
+with map visualization, historical trails, and a powerful query language.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Real-time Tracking" icon="location-dot">
+    Continuous background GPS capture on iOS with smart battery management via
+    geofencing and motion detection.
+  </Card>
+  <Card title="Web Dashboard" icon="map">
+    Live map with current position markers, historical trails, and query result
+    overlays — all in a dark-first theme.
+  </Card>
+  <Card title="Query DSL" icon="magnifying-glass">
+    Search your location history with a purpose-built query language. Filter by
+    time, motion state, speed, coordinates, and more.
+  </Card>
+  <Card title="REST API" icon="code">
+    Full programmatic access to your location data via bearer-authenticated API
+    endpoints.
+  </Card>
+</CardGroup>
+
+## How It Works
+
+<Steps>
+  <Step title="Sign in">
+    Authenticate on the web dashboard.
+  </Step>
+  <Step title="Pair your device">
+    Generate a 6-digit pairing code on the dashboard and enter it in the iOS app.
+  </Step>
+  <Step title="Start tracking">
+    The iOS app captures GPS data in the background and syncs it to the server in
+    batches.
+  </Step>
+  <Step title="View and query">
+    Use the dashboard map or the REST API to view and analyze your location data.
+  </Step>
+</Steps>
+
+## Quick Start
+
+To start using the API, you'll need an API key.
+
+1. Sign in to the [dashboard](https://findme.app/dashboard)
+2. Open the user menu and click **API Keys**
+3. Create a new key and save it securely
+
+Then make your first request:
+
+```bash
+curl -H "Authorization: Bearer fm_your_key_here" \
+  https://findme.app/api/locations/latest
+```
+
+<Card title="Authentication" icon="key" href="/authentication">
+  Learn more about API authentication
+</Card>

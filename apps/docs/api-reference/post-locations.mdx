@@ -1,0 +1,66 @@
+---
+title: "Upload Locations"
+api: "POST /api/locations"
+description: "Upload a batch of location points."
+---
+
+Accepts a batch of location points for a specific device. Duplicate points
+(same device + timestamp) are silently ignored.
+
+## Request Body
+
+<ParamField body="device_id" type="string" required>
+  The device ID this batch belongs to.
+</ParamField>
+
+<ParamField body="batch" type="array" required>
+  Array of location points to upload.
+  <Expandable title="Location point">
+    <ParamField body="latitude" type="number" required>Latitude in degrees</ParamField>
+    <ParamField body="longitude" type="number" required>Longitude in degrees</ParamField>
+    <ParamField body="altitude" type="number | null">Altitude in meters</ParamField>
+    <ParamField body="speed" type="number | null">Speed in m/s</ParamField>
+    <ParamField body="course" type="number | null">Heading in degrees</ParamField>
+    <ParamField body="horizontal_accuracy" type="number | null">GPS horizontal accuracy</ParamField>
+    <ParamField body="vertical_accuracy" type="number | null">GPS vertical accuracy</ParamField>
+    <ParamField body="timestamp" type="string" required>ISO 8601 timestamp</ParamField>
+    <ParamField body="motion_state" type="string | null">One of: `walking`, `running`, `driving`, `stationary`, `unknown`</ParamField>
+  </Expandable>
+</ParamField>
+
+## Response
+
+<ResponseField name="accepted" type="integer">Number of points successfully inserted (excludes duplicates)</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST \
+  -H "Authorization: Bearer fm_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "device_id": "dev_xyz",
+    "batch": [
+      {
+        "latitude": 40.4237,
+        "longitude": -86.9212,
+        "altitude": 190.5,
+        "speed": 1.2,
+        "course": 45.0,
+        "horizontal_accuracy": 5.0,
+        "vertical_accuracy": 3.0,
+        "timestamp": "2025-01-15T14:30:00.000Z",
+        "motion_state": "walking"
+      }
+    ]
+  }' \
+  "https://findme.app/api/locations"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "accepted": 1
+}
+```
+</ResponseExample>

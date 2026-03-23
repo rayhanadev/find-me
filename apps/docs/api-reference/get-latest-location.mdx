@@ -1,0 +1,62 @@
+---
+title: "Get Latest Location"
+api: "GET /api/locations/latest"
+description: "Get the most recent location point."
+---
+
+Returns the single most recent location point across all devices, or for a
+specific device if `device_id` is provided.
+
+## Query Parameters
+
+<ParamField query="device_id" type="string">
+  Optional. Filter to a specific device's latest location.
+</ParamField>
+
+## Response
+
+<ResponseField name="location" type="object">
+  The most recent location object.
+  <Expandable title="Properties">
+    <ResponseField name="id" type="string">Unique location ID</ResponseField>
+    <ResponseField name="device_id" type="string">Device ID</ResponseField>
+    <ResponseField name="latitude" type="number">Latitude</ResponseField>
+    <ResponseField name="longitude" type="number">Longitude</ResponseField>
+    <ResponseField name="altitude" type="number | null">Altitude in meters</ResponseField>
+    <ResponseField name="speed" type="number | null">Speed in m/s</ResponseField>
+    <ResponseField name="course" type="number | null">Heading in degrees</ResponseField>
+    <ResponseField name="horizontal_accuracy" type="number | null">Horizontal accuracy</ResponseField>
+    <ResponseField name="vertical_accuracy" type="number | null">Vertical accuracy</ResponseField>
+    <ResponseField name="motion_state" type="string | null">Motion state</ResponseField>
+    <ResponseField name="timestamp" type="string">ISO 8601 timestamp</ResponseField>
+    <ResponseField name="created_at" type="number">Server receipt time</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+```bash
+curl -H "Authorization: Bearer fm_your_key" \
+  "https://findme.app/api/locations/latest"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "location": {
+    "id": "loc_abc123",
+    "device_id": "dev_xyz",
+    "latitude": 40.4237,
+    "longitude": -86.9212,
+    "altitude": 190.5,
+    "speed": 0.0,
+    "course": null,
+    "horizontal_accuracy": 5.0,
+    "vertical_accuracy": 3.0,
+    "motion_state": "stationary",
+    "timestamp": "2025-01-15T14:30:00.000Z",
+    "created_at": 1736952600000
+  }
+}
+```
+</ResponseExample>

@@ -1,38 +1,39 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# Dependencies
+# dependencies
 node_modules
-.pnp
-.pnp.js
 
-# Local env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+# output
+out
+dist
+*.tgz
 
-# Testing
-coverage
-
-# Turbo
+# turbo
 .turbo
 
-# Vercel
-.vercel
+# code coverage
+coverage
+coverage.json
+*.lcov
+.nyc_output
 
-# Build Outputs
-.next/
-out/
-build
-dist
+# logs
+logs
+*.log
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
+# dotenv
+.env
+.env*.local
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# caches
+.eslintcache
+.cache
+*.tsbuildinfo
 
-# Misc
+# editors
+.idea
+.vscode
+.zed
+
+# os
 .DS_Store
-*.pem
+Thumbs.db

@@ -1,0 +1,41 @@
+---
+title: "List Devices"
+api: "GET /api/devices"
+description: "List all paired devices."
+---
+
+Returns all devices paired to the authenticated user's account.
+
+## Response
+
+<ResponseField name="devices" type="array">
+  Array of device objects.
+  <Expandable title="Device object">
+    <ResponseField name="id" type="string">Unique device ID</ResponseField>
+    <ResponseField name="name" type="string | null">User-assigned device name</ResponseField>
+    <ResponseField name="created_at" type="number">Pairing time (ms since epoch)</ResponseField>
+    <ResponseField name="last_seen_at" type="number | null">Last data upload time (ms since epoch)</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+```bash
+curl -H "Authorization: Bearer fm_your_key" \
+  "https://findme.app/api/devices"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "devices": [
+    {
+      "id": "dev_xyz",
+      "name": "Ray's iPhone",
+      "created_at": 1736952600000,
+      "last_seen_at": 1736956200000
+    }
+  ]
+}
+```
+</ResponseExample>

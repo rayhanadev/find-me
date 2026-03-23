@@ -1,0 +1,77 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "FindMe",
+  "logo": {
+    "dark": "/images/logo-dark.svg",
+    "light": "/images/logo-light.svg"
+  },
+  "favicon": "/images/favicon.svg",
+  "colors": {
+    "primary": "#009767",
+    "light": "#3BB88A",
+    "dark": "#007A54",
+    "anchors": {
+      "from": "#009767",
+      "to": "#3BB88A"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Dashboard",
+      "url": "https://findme.app/dashboard"
+    }
+  ],
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "introduction",
+        "authentication"
+      ]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference/overview"
+      ]
+    },
+    {
+      "group": "Locations",
+      "pages": [
+        "api-reference/get-locations",
+        "api-reference/get-latest-location",
+        "api-reference/post-locations"
+      ]
+    },
+    {
+      "group": "Devices",
+      "pages": [
+        "api-reference/get-devices",
+        "api-reference/delete-device"
+      ]
+    },
+    {
+      "group": "Query",
+      "pages": [
+        "api-reference/post-query"
+      ]
+    },
+    {
+      "group": "API Keys",
+      "pages": [
+        "api-reference/get-api-keys",
+        "api-reference/create-api-key",
+        "api-reference/revoke-api-key"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "github": "https://github.com/rayhanadev/find-me"
+  }
+}

@@ -1,0 +1,35 @@
+---
+title: "Revoke API Key"
+api: "DELETE /api/keys/{id}"
+description: "Revoke an API key."
+---
+
+Permanently revokes an API key. Any requests using this key will immediately
+receive `401 Unauthorized` responses.
+
+<Note>This endpoint requires session authentication (browser cookies).</Note>
+
+## Path Parameters
+
+<ParamField path="id" type="string" required>
+  The API key ID to revoke.
+</ParamField>
+
+## Response
+
+<ResponseField name="deleted" type="boolean">Always `true` on success</ResponseField>
+
+<RequestExample>
+```bash
+curl -X DELETE \
+  "https://findme.app/api/keys/key_abc123"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "deleted": true
+}
+```
+</ResponseExample>

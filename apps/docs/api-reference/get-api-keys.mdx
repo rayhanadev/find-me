@@ -1,0 +1,49 @@
+---
+title: "List API Keys"
+api: "GET /api/keys"
+description: "List all API keys for the authenticated user."
+---
+
+Returns all API keys associated with your account. Key values are not returned —
+only the prefix is shown for identification.
+
+<Note>This endpoint requires session authentication (browser cookies). API key
+bearer auth cannot be used to list keys.</Note>
+
+## Response
+
+<ResponseField name="keys" type="array">
+  Array of API key objects.
+  <Expandable title="API key object">
+    <ResponseField name="id" type="string">Unique key ID</ResponseField>
+    <ResponseField name="name" type="string">User-assigned name</ResponseField>
+    <ResponseField name="key_prefix" type="string">First 11 characters of the key (e.g., `fm_aBc1234`)</ResponseField>
+    <ResponseField name="last_used_at" type="number | null">Last usage time (ms since epoch)</ResponseField>
+    <ResponseField name="expires_at" type="number | null">Expiration time, or null if no expiry</ResponseField>
+    <ResponseField name="created_at" type="number">Creation time (ms since epoch)</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<RequestExample>
+```bash
+curl -H "Authorization: Bearer fm_your_key" \
+  "https://findme.app/api/keys"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "keys": [
+    {
+      "id": "key_abc123",
+      "name": "My Script",
+      "key_prefix": "fm_aBc1234X",
+      "last_used_at": 1736956200000,
+      "expires_at": null,
+      "created_at": 1736952600000
+    }
+  ]
+}
+```
+</ResponseExample>

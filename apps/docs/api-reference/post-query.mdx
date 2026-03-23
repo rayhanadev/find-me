@@ -1,0 +1,106 @@
+---
+title: "Execute Query"
+api: "POST /api/query"
+description: "Run a query DSL expression against your location data."
+---
+
+Executes a FindMe query expression and returns matching location points. The
+query DSL supports filtering by time, motion state, speed, coordinates, and more.
+
+## Request Body
+
+<ParamField body="query" type="string" required>
+  A FindMe query expression. See syntax below.
+</ParamField>
+
+<ParamField body="limit" type="integer" default="200">
+  Maximum results to return (max 1000). Can also be set via `limit:N` in the query.
+</ParamField>
+
+<ParamField body="offset" type="integer" default="0">
+  Number of results to skip for pagination.
+</ParamField>
+
+## Query Syntax
+
+| Pattern | Description | Example |
+| --- | --- | --- |
+| `field:value` | Equality filter | `motion_state:walking` |
+| `field > N` | Comparison | `speed > 2` |
+| `field < N` | Comparison | `horizontal_accuracy < 10` |
+| `since:value` | Start time (offset or ISO date) | `since:1h`, `since:2025-01-15` |
+| `until:value` | End time | `until:30m` |
+| `today` | Today's date range | `today` |
+| `yesterday` | Yesterday's date range | `yesterday` |
+| `this_week` | Past 7 days | `this_week` |
+| `sort:field[:dir]` | Order results | `sort:speed:desc` |
+| `limit:N` | Cap results | `limit:50` |
+
+**Time offsets:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days), `w` (weeks).
+
+**Queryable fields:** `latitude`, `longitude`, `altitude`, `speed`, `course`,
+`horizontal_accuracy`, `vertical_accuracy`, `motion_state`, `timestamp`, `device_id`.
+
+## Response
+
+<ResponseField name="results" type="array">
+  Array of matching location objects (same shape as the locations endpoint, plus
+  a `device_name` field).
+</ResponseField>
+
+<ResponseField name="count" type="integer">Number of results returned</ResponseField>
+
+<ResponseField name="has_more" type="boolean">Whether more results exist</ResponseField>
+
+<ResponseField name="parsed" type="object">
+  Parse metadata.
+  <Expandable title="Properties">
+    <ResponseField name="filters" type="array">Parsed filter objects</ResponseField>
+    <ResponseField name="errors" type="array">Parse errors, if any</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="columns" type="array">Column metadata for rendering results</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST \
+  -H "Authorization: Bearer fm_your_key" \
+  -H "Content-Type: application/json" \
+  -d '{"query": "since:1h motion_state:walking sort:speed:desc", "limit": 10}' \
+  "https://findme.app/api/query"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "results": [
+    {
+      "id": "loc_abc123",
+      "device_id": "dev_xyz",
+      "device_name": "Ray's iPhone",
+      "latitude": 40.4237,
+      "longitude": -86.9212,
+      "altitude": 190.5,
+      "speed": 1.8,
+      "course": 45.0,
+      "horizontal_accuracy": 5.0,
+      "vertical_accuracy": 3.0,
+      "motion_state": "walking",
+      "timestamp": "2025-01-15T14:30:00.000Z",
+      "created_at": 1736952600000
+    }
+  ],
+  "count": 1,
+  "has_more": false,
+  "parsed": {
+    "filters": [],
+    "errors": []
+  },
+  "columns": [
+    {"field": "timestamp", "label": "Time", "type": "timestamp"}
+  ]
+}
+```
+</ResponseExample>

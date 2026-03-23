@@ -1,21 +1,41 @@
 {
-  "$schema": "https://turborepo.dev/schema.json",
+  "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": ["dist/**"]
     },
-    "lint": {
-      "dependsOn": ["^lint"]
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": ["*.tsbuildinfo"]
     },
-    "check-types": {
-      "dependsOn": ["^check-types"]
+    "//#lint": {},
+    "//#format": {},
+    "//#test:projects": {
+      "cache": false
+    },
+    "//#test:projects:watch": {
+      "cache": false,
+      "persistent": true
     },
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "test": {
+      "dependsOn": ["^typecheck"],
+      "cache": false
+    },
+    "validate": {},
+    "test:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "coverage": {
+      "dependsOn": ["^typecheck"],
+      "cache": false,
+      "outputs": ["coverage.json"]
     }
   }
 }

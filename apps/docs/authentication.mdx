@@ -1,0 +1,58 @@
+---
+title: Authentication
+description: "Authenticate API requests with bearer tokens."
+---
+
+All API endpoints require authentication via a bearer token in the `Authorization` header.
+
+## API Keys
+
+API keys provide programmatic access to your location data. Keys are prefixed
+with `fm_` and can be created from the web dashboard.
+
+### Creating a Key
+
+1. Sign in to the [dashboard](https://findme.app/dashboard)
+2. Click your avatar in the top-right corner
+3. Select **API Keys** from the dropdown
+4. Enter a name and click **Create key**
+5. Copy the key immediately — it is only shown once
+
+### Using a Key
+
+Include the key in the `Authorization` header of every request:
+
+```bash
+curl -H "Authorization: Bearer fm_your_key_here" \
+  https://findme.app/api/locations?limit=10
+```
+
+### Key Properties
+
+| Property | Description |
+| --- | --- |
+| **Prefix** | All keys start with `fm_` |
+| **Length** | 43 characters total |
+| **Storage** | Keys are SHA-256 hashed server-side. The plaintext is only shown at creation. |
+| **Expiration** | Optional. Keys without an expiration date remain valid until revoked. |
+| **Scope** | Full read/write access to the authenticated user's data |
+
+### Revoking a Key
+
+Open the API Keys dialog and click **Revoke** next to the key. Revocation is
+immediate — any in-flight requests using that key will fail.
+
+## Error Responses
+
+When authentication fails, the API returns a `401 Unauthorized` response:
+
+```json
+{
+  "error": "Unauthorized"
+}
+```
+
+Common causes:
+- Missing `Authorization` header
+- Invalid or revoked API key
+- Expired API key

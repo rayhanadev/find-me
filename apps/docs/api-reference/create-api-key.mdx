@@ -1,0 +1,51 @@
+---
+title: "Create API Key"
+api: "POST /api/keys"
+description: "Create a new API key."
+---
+
+Creates a new API key. The full key value is returned **only once** in the
+response — store it securely.
+
+<Note>This endpoint requires session authentication (browser cookies).</Note>
+
+## Request Body
+
+<ParamField body="name" type="string" required>
+  A descriptive name for the key (max 64 characters).
+</ParamField>
+
+<ParamField body="expires_in_days" type="integer">
+  Optional number of days until the key expires. Omit for no expiration.
+</ParamField>
+
+## Response
+
+<ResponseField name="id" type="string">Unique key ID</ResponseField>
+<ResponseField name="name" type="string">The key name</ResponseField>
+<ResponseField name="key" type="string">The full API key. **Save this now — it will not be shown again.**</ResponseField>
+<ResponseField name="key_prefix" type="string">First 11 characters for identification</ResponseField>
+<ResponseField name="expires_at" type="string | null">Expiration time, or null</ResponseField>
+<ResponseField name="created_at" type="string">Creation time</ResponseField>
+
+<RequestExample>
+```bash
+curl -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"name": "My Script"}' \
+  "https://findme.app/api/keys"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "id": "key_abc123",
+  "name": "My Script",
+  "key": "fm_aBc1234XyZ5678...",
+  "key_prefix": "fm_aBc1234X",
+  "expires_at": null,
+  "created_at": "2025-01-15T14:30:00.000Z"
+}
+```
+</ResponseExample>

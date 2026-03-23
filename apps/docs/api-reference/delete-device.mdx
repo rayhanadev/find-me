@@ -1,0 +1,34 @@
+---
+title: "Delete Device"
+api: "DELETE /api/devices/{id}"
+description: "Remove a paired device."
+---
+
+Removes a device from your account. This also revokes any device tokens
+associated with it. Location data from the device is **not** deleted.
+
+## Path Parameters
+
+<ParamField path="id" type="string" required>
+  The device ID to remove.
+</ParamField>
+
+## Response
+
+<ResponseField name="deleted" type="boolean">Always `true` on success</ResponseField>
+
+<RequestExample>
+```bash
+curl -X DELETE \
+  -H "Authorization: Bearer fm_your_key" \
+  "https://findme.app/api/devices/dev_xyz"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "deleted": true
+}
+```
+</ResponseExample>

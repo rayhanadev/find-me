@@ -1,0 +1,85 @@
+---
+title: "List Locations"
+api: "GET /api/locations"
+description: "Retrieve location points with optional filters."
+---
+
+Returns a paginated list of location points for the authenticated user's devices.
+
+## Query Parameters
+
+<ParamField query="since" type="string">
+  ISO 8601 timestamp. Only return locations after this time.
+</ParamField>
+
+<ParamField query="until" type="string">
+  ISO 8601 timestamp. Only return locations before this time.
+</ParamField>
+
+<ParamField query="device_id" type="string">
+  Filter to a specific device.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="200">
+  Maximum number of results. Min 1, max 1000.
+</ParamField>
+
+<ParamField query="order" type="string" default="desc">
+  Sort order by timestamp. `asc` or `desc`.
+</ParamField>
+
+## Response
+
+<ResponseField name="locations" type="array">
+  Array of location objects.
+  <Expandable title="Location object">
+    <ResponseField name="id" type="string">Unique location ID</ResponseField>
+    <ResponseField name="device_id" type="string">Device that recorded this point</ResponseField>
+    <ResponseField name="latitude" type="number">Latitude in degrees</ResponseField>
+    <ResponseField name="longitude" type="number">Longitude in degrees</ResponseField>
+    <ResponseField name="altitude" type="number | null">Altitude in meters</ResponseField>
+    <ResponseField name="speed" type="number | null">Speed in m/s</ResponseField>
+    <ResponseField name="course" type="number | null">Heading in degrees</ResponseField>
+    <ResponseField name="horizontal_accuracy" type="number | null">GPS horizontal accuracy in meters</ResponseField>
+    <ResponseField name="vertical_accuracy" type="number | null">GPS vertical accuracy in meters</ResponseField>
+    <ResponseField name="motion_state" type="string | null">One of: `walking`, `running`, `driving`, `stationary`, `unknown`</ResponseField>
+    <ResponseField name="timestamp" type="string">ISO 8601 timestamp</ResponseField>
+    <ResponseField name="created_at" type="number">Server receipt time (ms since epoch)</ResponseField>
+  </Expandable>
+</ResponseField>
+
+<ResponseField name="count" type="integer">Number of results returned</ResponseField>
+
+<ResponseField name="has_more" type="boolean">Whether more results exist beyond the limit</ResponseField>
+
+<RequestExample>
+```bash
+curl -H "Authorization: Bearer fm_your_key" \
+  "https://findme.app/api/locations?since=2025-01-15T00:00:00Z&limit=10&order=desc"
+```
+</RequestExample>
+
+<ResponseExample>
+```json
+{
+  "locations": [
+    {
+      "id": "loc_abc123",
+      "device_id": "dev_xyz",
+      "latitude": 40.4237,
+      "longitude": -86.9212,
+      "altitude": 190.5,
+      "speed": 1.2,
+      "course": 45.0,
+      "horizontal_accuracy": 5.0,
+      "vertical_accuracy": 3.0,
+      "motion_state": "walking",
+      "timestamp": "2025-01-15T14:30:00.000Z",
+      "created_at": 1736952600000
+    }
+  ],
+  "count": 1,
+  "has_more": false
+}
+```
+</ResponseExample>
